@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico Rápido — Loja de Motos</title>
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1087788560145925');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1087788560145925&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="badge">Diagnóstico • Loja de motos • 2 minutos</div>
+      <h1>Descubra onde sua <span class="hl">venda de motos</span> está travando</h1>
+      <p class="sub">
+        Responda rápido. No final, você entra no grupo certo (Starter ou Premium) e recebe um direcionamento
+        baseado na sua operação.
+      </p>
+    </header>
+
+    <main class="card">
+      <!-- Step 0 -->
+      <section class="step active" data-step="0">
+        <h2>Diagnóstico prático, sem enrolação</h2>
+        <p class="muted">
+          Feito pra loja de moto: lead desqualificado, resposta lenta, follow-up, aprovação e rotina do comercial.
+        </p>
+
+        <button id="startBtn" class="btn primary">Começar</button>
+
+        <p class="tiny muted" style="margin-top:14px;">
+          Ao continuar, você concorda em receber contato e recomendações com base nas respostas.
+        </p>
+      </section>
+
+      <!-- Step 1: Perfil -->
+      <section class="step" data-step="1">
+        <h2>1) Você é:</h2>
+        <div class="grid">
+          <button class="opt" data-name="role" data-value="Dono da loja">Dono da loja</button>
+          <button class="opt" data-name="role" data-value="Gerente">Gerente</button>
+          <button class="opt" data-name="role" data-value="Vendedor">Vendedor</button>
+          <button class="opt" data-name="role" data-value="Gestor de tráfego">Gestor de tráfego</button>
+        </div>
+        <div class="nav">
+          <button class="btn ghost" data-back>Voltar</button>
+          <button class="btn primary" data-next>Continuar</button>
+        </div>
+      </section>
+
+      <!-- Step 2: Marca mais vendida -->
+      <section class="step" data-step="2">
+        <h2>2) Qual marca você mais vende hoje?</h2>
+        <p class="muted">Escolha a principal (se for mix, marca “Multimarcas”).</p>
+        <div class="grid">
+          <button class="opt" data-name="brand_focus" data-value="Honda">Honda</button>
+          <button class="opt" data-name="brand_focus" data-value="Yamaha">Yamaha</button>
+          <button class="opt" data-name="brand_focus" data-value="Shineray">Shineray</button>
+          <button class="opt" data-name="brand_focus" data-value="Avelloz">Avelloz</button>
+          <button class="opt" data-name="brand_focus" data-value="Haojue">Haojue</button>
+          <button class="opt" data-name="brand_focus" data-value="Bajaj">Bajaj</button>
+          <button class="opt" data-name="brand_focus" data-value="Royal Enfield">Royal Enfield</button>
+          <button class="opt" data-name="brand_focus" data-value="BMW">BMW</button>
+          <button class="opt" data-name="brand_focus" data-value="Triumph">Triumph</button>
+          <button class="opt" data-name="brand_focus" data-value="Multimarcas">Multimarcas</button>
+        </div>
+        <div class="nav">
+          <button class="btn ghost" data-back>Voltar</button>
+          <button class="btn primary" data-next>Continuar</button>
+        </div>
+      </section>
+
+      <!-- Step 3: Volume de vendas -->
+      <section class="step" data-step="3">
+        <h2>3) Em média, sua loja vende:</h2>
+        <div class="grid">
+          <button class="opt" data-name="sales_volume" data-value="Até 10 motos/mês">Até 10 motos/mês</button>
+          <button class="opt" data-name="sales_volume" data-value="10–30 motos/mês">10–30 motos/mês</button>
+          <button class="opt" data-name="sales_volume" data-value="30+ motos/mês">30+ motos/mês</button>
+        </div>
+        <div class="nav">
+          <button class="btn ghost" data-back>Voltar</button>
+          <button class="btn primary" data-next>Continuar</button>
+        </div>
+      </section>
+
+      <!-- Step 4: Dor principal -->
+      <section class="step" data-step="4">
+        <h2>4) Qual é a maior dor hoje na operação?</h2>
+        <p class="muted">Escolhe a que mais te faz perder venda (a que dá vontade de gritar no estoque 😅).</p>
+        <div class="grid">
+          <button class="opt" data-name="ops_pain" data-value="Muito lead desqualificado/curioso">Lead desqualificado/curioso</button>
+          <button class="opt" data-name="ops_pain" data-value="Muito lead negativado (baixa aprovação)">Lead negativado / baixa aprovação</button>
+          <button class="opt" data-name="ops_pain" data-value="Pouco volume de leads">Pouco volume de leads</button>
+          <button class="opt" data-name="ops_pain" data-value="Vendedor demora responder">Resposta lenta do time</button>
+          <button class="opt" data-name="ops_pain" data-value="Sem follow-up (some o contato)">Sem follow-up</button>
+          <button class="opt" data-name="ops_pain" data-value="Sem processo/rotina comercial">Sem processo/rotina</button>
+        </div>
+        <div class="nav">
+          <button class="btn ghost" data-back>Voltar</button>
+          <button class="btn primary" data-next>Continuar</button>
+        </div>
+      </section>
+
+      <!-- Step 5: Tempo de resposta -->
+      <section class="step" data-step="5">
+        <h2>5) Em quanto tempo vocês respondem um lead novo?</h2>
+        <div class="grid">
+          <button class="opt" data-name="response_time" data-value="Menos de 5 min">Menos de 5 min</button>
+          <button class="opt" data-name="response_time" data-value="5–30 min">5–30 min</button>
+          <button class="opt" data-name="response_time" data-value="30–120 min">30–120 min</button>
+          <button class="opt" data-name="response_time" data-value="Mais de 2h / quando dá">Mais de 2h / quando dá</button>
+        </div>
+        <div class="nav">
+          <button class="btn ghost" data-back>Voltar</button>
+          <button class="btn primary" data-next>Continuar</button>
+        </div>
+      </section>
+
+      <!-- Step 6: Organização -->
+      <section class="step" data-step="6">
+        <h2>6) Hoje vocês organizam atendimento como?</h2>
+        <div class="grid">
+          <button class="opt" data-name="crm" data-value="CRM organizado">CRM organizado</button>
+          <button class="opt" data-name="crm" data-value="Planilha">Planilha</button>
+          <button class="opt" data-name="crm" data-value="Só WhatsApp">Só WhatsApp</button>
+          <button class="opt" data-name="crm" data-value="Nada estruturado">Nada estruturado</button>
+        </div>
+        <div class="nav">
+          <button class="btn ghost" data-back>Voltar</button>
+          <button class="btn primary" data-next>Continuar</button>
+        </div>
+      </section>
+
+      <!-- Step 7: Compromisso -->
+      <section class="step" data-step="7">
+        <h2>7) Se eu te der um plano de 7 dias, você aplica?</h2>
+        <div class="grid">
+          <button class="opt" data-name="commit" data-value="Sim">Sim</button>
+          <button class="opt" data-name="commit" data-value="Talvez">Talvez</button>
+          <button class="opt" data-name="commit" data-value="Não">Não</button>
+        </div>
+        <div class="nav">
+          <button class="btn ghost" data-back>Voltar</button>
+          <button class="btn primary" data-next>Continuar</button>
+        </div>
+      </section>
+
+      <!-- Step 8: Captura -->
+      <section class="step" data-step="8">
+        <h2>Último passo: seus dados (pra personalizar)</h2>
+        <p class="muted">
+          O grupo é gratuito. Coletamos isso só pra entender sua realidade e te direcionar com mais precisão.
+        </p>
+
+        <div class="form">
+          <label>Nome</label>
+          <input id="name" type="text" placeholder="Seu nome" />
+
+          <label>Email</label>
+          <input id="email" type="email" placeholder="seuemail@exemplo.com" />
+
+          <label>WhatsApp</label>
+          <input id="whatsapp" type="tel" placeholder="(DDD) 99999-9999" />
+
+          <label>O que você quer destravar primeiro?</label>
+          <select id="preference">
+            <option value="">Selecione</option>
+            <option>Mais leads qualificados</option>
+            <option>Mais aprovação no financiamento</option>
+            <option>Rotina do time (resposta e follow-up)</option>
+            <option>CRM + processo comercial</option>
+            <option>Pós-venda / recompra / indicação</option>
+          </select>
+
+          <label class="check">
+            <input id="consent" type="checkbox" />
+            <span>Concordo em receber contato e recomendações com base nas minhas respostas.</span>
+          </label>
+
+          <button id="finishBtn" class="btn primary">Ver meu resultado</button>
+
+          <p id="formMsg" class="tiny muted" style="margin-top:10px;"></p>
+        </div>
+
+        <div class="nav">
+          <button class="btn ghost" data-back>Voltar</button>
+        </div>
+      </section>
+
+      <!-- Step 9: Resultado -->
+      <section class="step" data-step="9">
+        <h2 id="resultTitle">Seu direcionamento</h2>
+        <p id="resultText" class="muted"></p>
+
+        <div class="grid">
+          <a id="groupStarterBtn" class="btn primary" href="#" target="_blank" rel="noopener">Entrar no Grupo Starter</a>
+          <a id="groupPremiumBtn" class="btn primary" href="#" target="_blank" rel="noopener">Entrar no Grupo Premium</a>
+        </div>
+
+        <p class="tiny muted" style="margin-top:14px;">
+          Dica: o dinheiro não some… ele só vai pra loja que responde primeiro e faz follow-up melhor 😄
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span class="tiny muted">© Diagnóstico Loja de Motos • versão beta</span>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
