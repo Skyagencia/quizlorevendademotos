@@ -1,6 +1,10 @@
 const qEl = document.getElementById("q");
 const filterEl = document.getElementById("filterGroup");
+const fromEl = document.getElementById("fromDate");
+const toEl = document.getElementById("toDate");
 const refreshBtn = document.getElementById("refreshBtn");
+const exportBtn = document.getElementById("exportBtn");
+
 const rowsEl = document.getElementById("rows");
 const countTag = document.getElementById("countTag");
 
@@ -26,30 +30,57 @@ function tagGroup(group) {
   return `<span class="tag ${cls}">${label}</span>`;
 }
 
-function render() {
+function buildQueryParams() {
+  const params = new URLSearchParams();
+
+  const group = filterEl.value;
+  const q = safe(qEl.value).trim();
+
+  const from = safe(fromEl.value).trim(); // yyyy-mm-dd
+  const to = safe(toEl.value).trim();     // yyyy-mm-dd
+
+  if (group && group !== "all") params.set("group", group);
+  if (q) params.set("q", q);
+  if (from) params.set("from", from);
+  if (to) params.set("to", to);
+
+  return params;
+}
+
+function clientFilter(list) {
+  // Mesmo com filtro server-side, deixo client-side pra busca ficar instantânea
   const q = safe(qEl.value).trim().toLowerCase();
-  const filter = filterEl.value;
+  const group = filterEl.value;
 
-  let list = allLeads.slice();
+  let out = list.slice();
 
-  if (filter !== "all") {
-    list = list.filter((l) => (l.group_target || "").toLowerCase() === filter);
+  if (group !== "all") {
+    out = out.filter((l) => (l.group_target || "").toLowerCase() === group);
   }
 
   if (q) {
-    list = list.filter((l) => {
+    out = out.filter((l) => {
       const hay = [
         l.name,
+        l.email,
         l.whatsapp,
-        l.niche,
-        l.revenue_band,
-        l.group_target,
-        l.email
+        l.brand_focus,
+        l.sales_volume,
+        l.role,
+        l.ops_pain,
+        l.response_time,
+        l.crm,
+        l.commit
       ].map(safe).join(" ").toLowerCase();
       return hay.includes(q);
     });
   }
 
+  return out;
+}
+
+function render() {
+  const list = clientFilter(allLeads);
   countTag.textContent = `${list.length} leads`;
 
   if (!list.length) {
@@ -59,7 +90,6 @@ function render() {
 
   rowsEl.innerHTML = list
     .slice()
-    .reverse() // mais recentes em cima
     .map((l) => {
       return `
         <tr>
@@ -67,8 +97,8 @@ function render() {
           <td>${safe(l.name)}</td>
           <td>${safe(l.email)}</td>
           <td class="mono">${safe(l.whatsapp)}</td>
-          <td>${safe(l.niche)}</td>
-          <td>${safe(l.revenue_band)}</td>
+          <td>${safe(l.brand_focus)}</td>
+          <td>${safe(l.sales_volume)}</td>
           <td>${tagGroup(l.group_target)}</td>
           <td class="mono">${safe(l.score)}</td>
         </tr>
@@ -80,8 +110,19 @@ function render() {
 async function load() {
   rowsEl.innerHTML = `<tr><td colspan="8" class="empty">Carregando…</td></tr>`;
   try {
-    const res = await fetch("/api/leads");
+    const params = buildQueryParams();
+
+    // ✅ aqui é a API JSON correta (não é export)
+    const url = `/api/leads${params.toString() ? `?${params.toString()}` : ""}`;
+
+    const res = await fetch(url);
+
+    if (!res.ok) {
+      throw new Error("Erro na resposta da API: " + res.status);
+    }
+
     const data = await res.json();
+
     allLeads = Array.isArray(data) ? data : [];
     render();
   } catch (e) {
@@ -90,8 +131,20 @@ async function load() {
   }
 }
 
+
+// Busca e filtros (instantâneo)
 qEl.addEventListener("input", render);
-filterEl.addEventListener("change", render);
+filterEl.addEventListener("change", () => load());
+fromEl.addEventListener("change", () => load());
+toEl.addEventListener("change", () => load());
+
 refreshBtn.addEventListener("click", load);
+
+// Exportar (CSV que abre no Excel)
+exportBtn.addEventListener("click", () => {
+  const params = buildQueryParams();
+  const url = `/api/leads/export.xlsx${params.toString() ? `?${params.toString()}` : ""}`;
+  window.open(url, "_blank");
+});
 
 load();
